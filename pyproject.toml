@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloud-rigger"
+version = "0.1.0"
+description = "Multi-cloud infrastructure management with Pulumi"
+authors = [
+    {name = "Cloud Rigger Team"}
+]
+dependencies = [
+    "pulumi>=3.0.0",
+    "pulumi-aws>=6.0.0", 
+    "pulumi-azure-native>=2.0.0",
+    "click>=8.0.0",
+    "pydantic>=2.0.0",
+    "typing-extensions>=4.0.0"
+]
+requires-python = ">=3.8"
+
+[project.scripts]
+cloud-rigger = "cloud_rigger.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cloud_rigger*"]
